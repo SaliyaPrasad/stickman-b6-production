@@ -11,8 +11,8 @@ set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 state="$root/.stickman-b6-runtime"
 skill="$root/.agents/skills/directing-stickman-videos"
-pin=7b3edb04625fb4540e148e5d2c6f22355a4244a7
-tree=85b22bb1563f889ad206af87a611b06a3a1304a1
+pin=638c095e301c4836c9d498816b77746dee65510e
+tree=644fbdca4c8a6ecab42e7b3c2b48acf81b303700
 test "$(cat "$state/ready")" = "$pin $tree"
 test "$(git -C "$state/source" rev-parse HEAD)" = "$pin"
 export B6_PYTHON="$state/venv/bin/python"
@@ -44,3 +44,5 @@ sha256sum "$movie"
 For an original portrait assignment, initialize a separate project with --ratio 9:16. Author its own plan, scene and audio before preview. For 1080×1920 set the plan dimensions and generate the corresponding upstream caption profile. Use the native portrait preview command and verify the encoded dimensions. Obtain the owner's approval before production steps that require it.
 
 Check and report fresh task startup, bootstrap and rendering durations separately. A bootstrap pass is not proof of automatic startup discovery. Never enable production schedules or publish media without separate approval.
+
+Before production, run `bash /absolute/path/to/stickman-b6-production/check-upstream.sh`. This bounded read-only check reports the current upstream HEAD. Only the validated pin is installed. For an existing installation at a different pin, keep that checkout for rollback and bootstrap a separate clean checkout of the validated owner revision.

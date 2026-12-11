@@ -2,8 +2,8 @@
 # Run via bootstrap.sh or invoke this file by its absolute path.
 (
 set -euo pipefail
-pin=7b3edb04625fb4540e148e5d2c6f22355a4244a7
-tree=85b22bb1563f889ad206af87a611b06a3a1304a1
+pin=638c095e301c4836c9d498816b77746dee65510e
+tree=644fbdca4c8a6ecab42e7b3c2b48acf81b303700
 name=directing-stickman-videos
 script=$(readlink -f -- "${BASH_SOURCE[0]}")
 root=$(cd -- "$(dirname -- "$script")" && pwd -P)
@@ -33,7 +33,7 @@ verify() {
   (
     cd "$entry"
     export GIT_DIR="$state/source/.git" GIT_WORK_TREE="$entry" GIT_INDEX_FILE="$idx/index"
-    git -c core.autocrlf=false add --force -- . ':(exclude)node_modules'
+    git -c core.sparseCheckout=false -c core.sparseCheckoutCone=false -c core.autocrlf=false add --force -- . ':(exclude)node_modules'
     [[ "$(git write-tree)" == "$tree" ]]
   )
   rm -- "$idx/index"
@@ -53,6 +53,7 @@ echo "B6 setup: fetching pinned upstream, then installing local dependencies."
 mkdir "$state"
 git init -q "$state/source"
 git -C "$state/source" fetch --depth=1 https://github.com/kaomei/stickman-video-director.git "$pin"
+git -C "$state/source" sparse-checkout set --cone "skills/$name"
 git -C "$state/source" -c advice.detachedHead=false checkout --detach FETCH_HEAD
 [[ "$(git -C "$state/source" rev-parse HEAD)" == "$pin" ]]
 [[ "$(git -C "$state/source" rev-parse "HEAD:skills/$name")" == "$tree" ]]
